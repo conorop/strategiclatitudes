@@ -11,3 +11,6 @@ assets/logo-original.png
 assets/v2-*.png
 assets/v3-*.png
 assets/v4-*.png
+
+# Plaintext source of the password-protected /review/ page — never commit
+private/

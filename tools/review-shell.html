@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Strategic Latitudes — Client Login</title>
+  <link rel="icon" type="image/png" href="/assets/logo-globe-mark.png" />
+  <style>
+    @font-face { font-family: 'Belwe'; src: url('/assets/fonts/Belwe-Bold.otf') format('opentype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Belwe Light'; src: url('/assets/fonts/Belwe-Light.otf') format('opentype'); font-weight: 300; font-display: swap; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+      color: #0B1C2D; -webkit-font-smoothing: antialiased;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.93) 0%, rgba(255,255,255,0.86) 60%, #FFFFFF 100%),
+        url('/assets/denali-horizon-hero.jpg') center 40% / cover no-repeat;
+    }
+    .card {
+      width: 100%; max-width: 380px; background: rgba(255,255,255,0.96);
+      border: 1px solid rgba(16,47,78,0.14); border-radius: 4px; padding: 36px 32px 30px;
+      box-shadow: 0 18px 50px rgba(16,47,78,0.10);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+    .brand img { height: 36px; }
+    .w-top { display: block; font-family: 'Belwe', Georgia, serif; font-weight: 700; font-size: 21px; color: #102F4E; line-height: 0.94; }
+    .w-bot { display: block; font-family: 'Belwe Light', Georgia, serif; font-weight: 300; font-size: 19px; color: #2D7C9C; letter-spacing: 0.08em; line-height: 1; margin-top: 2px; }
+    .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #226B8A; margin: 0 0 8px; }
+    p.note { font-size: 14px; color: #40586E; margin: 0 0 20px; line-height: 1.55; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #102F4E; margin-bottom: 6px; }
+    input {
+      width: 100%; padding: 12px 13px; font-size: 16px; border: 1px solid rgba(16,47,78,0.3);
+      border-radius: 3px; background: #F7F9FB; color: #0B1C2D;
+    }
+    input:focus { outline: 2px solid rgba(34,107,138,0.35); border-color: #226B8A; }
+    button {
+      width: 100%; margin-top: 14px; padding: 12px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+      border: 0; border-radius: 3px; background: #102F4E; color: #fff;
+    }
+    button:hover { background: #18426C; }
+    button[disabled] { opacity: 0.6; cursor: wait; }
+    .err { color: #A03A2C; font-size: 13px; margin: 12px 0 0; min-height: 1em; }
+    .back { display: block; margin-top: 20px; font-size: 12.5px; color: #40586E; text-decoration: none; }
+    .back:hover { color: #102F4E; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <img src="/assets/logo-globe-mark.png" alt="" />
+      <span><span class="w-top">strategic</span><span class="w-bot">latitudes</span></span>
+    </div>
+    <p class="eyebrow">Client Login</p>
+    <p class="note">This area is private. Enter the password you were given.</p>
+    <form id="login">
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" autofocus required />
+      <button type="submit" id="go">Enter</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <a class="back" href="/">← Back to strategiclatitudes.com</a>
+  </main>
+
+  <script>
+    (function () {
+      var P = __PAYLOAD__;
+      var KEY_STORE = 'sl-review-key';
+      var dec = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
+      var enc = function (u8) { return btoa(String.fromCharCode.apply(null, u8)); };
+
+      function open(rawKey) {
+        return crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['decrypt'])
+          .then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: dec(P.i) }, k, dec(P.c)); })
+          .then(function (buf) {
+            var html = new TextDecoder().decode(buf);
+            document.open();
+            document.write(html);
+            document.close();
+          });
+      }
+
+      function derive(password) {
+        return crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits'])
+          .then(function (base) {
+            return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: dec(P.s), iterations: P.n, hash: 'SHA-256' }, base, 256);
+          })
+          .then(function (bits) { return new Uint8Array(bits); });
+      }
+
+      // Stay signed in for this browser tab session.
+      var saved = sessionStorage.getItem(KEY_STORE);
+      if (saved) {
+        open(dec(saved)).catch(function () { sessionStorage.removeItem(KEY_STORE); });
+      }
+
+      document.getElementById('login').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = document.getElementById('go');
+        var err = document.getElementById('err');
+        btn.disabled = true; btn.textContent = 'Checking…'; err.textContent = '';
+        derive(document.getElementById('pw').value).then(function (raw) {
+          try { sessionStorage.setItem(KEY_STORE, enc(raw)); } catch (x) {}
+          return open(raw);
+        }).catch(function () {
+          sessionStorage.removeItem(KEY_STORE);
+          btn.disabled = false; btn.textContent = 'Enter';
+          err.textContent = 'That password didn’t work. Please try again.';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
