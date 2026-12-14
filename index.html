@@ -6,7 +6,7 @@
   <title>Strategic Latitudes — Political, Geographic &amp; Cultural Advisory</title>
   <meta name="description" content="Strategic Latitudes is a bipartisan strategic advisory firm working at the intersection of politics, geography, and institutional culture." />
   <meta property="og:title" content="Strategic Latitudes — Making the intersection of politics and geography work for you." />
-  <meta property="og:description" content="Bipartisan political, geographic, and cultural advisory based in Washington, D.C." />
+  <meta property="og:description" content="Consulting, convening, and commentary at the intersection of politics and geography. Anchorage · Saint Paul · Washington." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://strategiclatitudes.com/assets/denali-horizon-hero.jpg" />
   <link rel="icon" type="image/png" href="assets/logo-globe-mark.png" />
@@ -259,13 +259,151 @@
     }
     .strip-v { font-size: 13.5px; color: var(--ink); font-weight: 500; }
 
-    .hero-soon {
-      margin: 26px 0 0;
+
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--brand-navy); }
+
+    .section { padding: 96px 0; border-top: 1px solid var(--rule); }
+    .section.alt { background: var(--bg-alabaster); }
+    .section-head { max-width: 640px; margin-bottom: 48px; }
+    .section-intro { font-size: 16px; color: var(--ink-muted); margin: 16px 0 0; }
+
+    /* Three pillars */
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); }
+    .pillar {
+      padding: 34px 34px 8px 0;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+    }
+    .pillar + .pillar { padding-left: 34px; }
+    .pillar:last-child { border-right: none; padding-right: 0; }
+    .pillar-num {
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.16em;
+      color: var(--brass);
+      margin-bottom: 18px;
+    }
+    .pillar h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 27px;
+      line-height: 1.1;
+      margin: 0 0 14px;
+      color: var(--brand-navy);
+    }
+    .pillar p { font-size: 15px; line-height: 1.68; color: #364E64; margin: 0 0 22px; flex: 1; }
+    .pillar-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--meridian);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      border-bottom: 1px solid rgba(34, 107, 138, 0.35);
+      padding-bottom: 2px;
+    }
+    .pillar-link:hover { color: var(--brand-navy); border-color: var(--brand-navy); }
+    .pillar-link.soon { color: #7E531D; border-color: rgba(155, 107, 46, 0.4); cursor: default; }
+    .soon-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--brass);
+      border: 1px solid rgba(155, 107, 46, 0.45);
+      border-radius: 2px;
+      padding: 2px 6px;
+    }
+
+    /* Forms */
+    .forms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .form-card {
+      background: var(--bg-white);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 36px;
+      scroll-margin-top: 96px;
+    }
+    .form-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 24px;
+      margin: 0 0 8px;
+      color: var(--brand-navy);
+    }
+    .form-card .form-sub { font-size: 14.5px; color: var(--ink-muted); margin: 0 0 26px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; margin-bottom: 16px; min-width: 0; }
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+    }
+    .field label .opt { text-transform: none; letter-spacing: 0; color: #7D91A4; }
+    .field input,
+    .field select,
+    .field textarea {
+      font: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: #FBFCFD;
+      border: 1px solid rgba(16, 47, 78, 0.22);
+      border-radius: 3px;
+      padding: 11px 12px;
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--meridian);
+      box-shadow: 0 0 0 3px rgba(34, 107, 138, 0.14);
+      background: #FFFFFF;
+    }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .form-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+    .form-actions .btn { padding: 13px 24px; font-size: 14px; }
+    .form-actions .btn[disabled] { opacity: 0.6; cursor: progress; }
+    .form-status { font-size: 14px; margin: 0; }
+    .form-status.ok { color: #1F6B4A; }
+    .form-status.err { color: #A33A2A; }
+    .form-status a { text-decoration: underline; }
+
+    /* Locations */
+    .locations {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 56px;
+      border-top: 1px solid var(--rule);
+    }
+    .loc { padding: 22px 20px 0 0; }
+    .loc + .loc { padding-left: 20px; border-left: 1px solid var(--rule); }
+    .loc-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 21px;
+      color: var(--brand-navy);
+      margin-bottom: 4px;
+    }
+    .loc-coord {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--meridian);
     }
 
     footer {
@@ -289,6 +427,11 @@
     .footer-meta a:hover { color: var(--ink); }
 
     @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .pillars { grid-template-columns: 1fr; }
+      .pillar, .pillar + .pillar { padding: 28px 0; border-right: none; border-bottom: 1px solid var(--rule); }
+      .pillar:last-child { border-bottom: none; }
+      .forms-grid { grid-template-columns: 1fr; }
       .strip-grid { grid-template-columns: repeat(2, 1fr); }
       .strip-cell { padding: 16px 18px 16px 0; border-right: none; border-bottom: 1px solid var(--rule); }
       .strip-cell:nth-child(odd) { padding-right: 20px; border-right: 1px solid var(--rule); }
@@ -330,6 +473,14 @@
       .strip-cell:last-child { border-bottom: none; }
 
       .footer-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+
+      .section { padding: 64px 0; }
+      .section-head { margin-bottom: 32px; }
+      .form-card { padding: 24px 20px; }
+      .field-row { grid-template-columns: 1fr; gap: 0; }
+      .locations { grid-template-columns: 1fr; }
+      .loc, .loc + .loc { padding: 16px 0; border-left: none; border-bottom: 1px solid var(--rule); }
+      .loc:last-child { border-bottom: none; }
     }
   </style>
 </head>
@@ -344,9 +495,15 @@
           <span class="w-bot">latitudes</span>
         </span>
       </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#consulting">Consulting</a>
+        <a href="#convening">Convening</a>
+        <a href="#commentary">Commentary</a>
+        <a href="#contact">Contact</a>
+      </nav>
       <div class="nav-actions">
         <a href="/review/" class="btn btn-ghost-light">Client Login</a>
-        <a href="mailto:contact@stratlat.com" class="btn btn-primary nav-contact-btn">Get in Touch</a>
+        <a href="#contact" class="btn btn-primary nav-contact-btn">Get in Touch</a>
       </div>
     </div>
   </header>
@@ -375,10 +532,9 @@
           Strategic Latitudes is a strategic advisory firm serving federal agencies, members of Congress, and the companies and advisory groups working alongside them—mapping how history, resources, ambition, and culture move decisions in Washington and beyond.
         </p>
         <div class="hero-cta-row">
-          <a href="mailto:contact@stratlat.com" class="btn btn-primary">Get in Touch</a>
-          <a href="mailto:contact@stratlat.com" class="btn btn-ghost-light">contact@stratlat.com</a>
+          <a href="#contact" class="btn btn-primary">Contact Us</a>
+          <a href="#request-convening" class="btn btn-ghost-light">Request a Convening</a>
         </div>
-        <p class="hero-soon">More coming soon.</p>
       </div>
     </div>
 
@@ -397,8 +553,148 @@
           <div class="strip-v">Geopolitics · Flows · Applied Anthropology</div>
         </div>
         <div class="strip-cell">
-          <div class="strip-k">Base</div>
-          <div class="strip-v">Washington, D.C. &amp; Global Corridors</div>
+          <div class="strip-k">Offices</div>
+          <div class="strip-v">Anchorage · Saint Paul · Washington</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What we do</p>
+        <h2 class="section-title">Consulting, convening, and commentary.</h2>
+      </div>
+      <div class="pillars">
+        <article id="consulting" class="pillar">
+          <div class="pillar-num">01</div>
+          <h3>Consulting</h3>
+          <p>Strategic counsel for federal agencies, congressional offices, and the companies and advisory groups working alongside them. We read the political terrain, the stakeholders, and the place itself so you can decide when to press, when to wait, and when to yield.</p>
+          <a href="#contact" class="pillar-link">Start a conversation →</a>
+        </article>
+        <article id="convening" class="pillar">
+          <div class="pillar-num">02</div>
+          <h3>Convening</h3>
+          <p>Speaking, moderating, and facilitating. We bring officials, industry, Tribes, and communities into the same room and structure the conversation so it gets somewhere, whether that's a keynote, a panel, or a closed-door working session.</p>
+          <a href="#request-convening" class="pillar-link">Request a convening →</a>
+        </article>
+        <article id="commentary" class="pillar">
+          <div class="pillar-num">03</div>
+          <h3>Commentary</h3>
+          <p>Analysis of how geography, history, and culture shape policy, from the Arctic to the Capitol. We cover the places and players behind the headlines and explain why decisions land the way they do.</p>
+          <span class="pillar-link soon" aria-disabled="true">Substack <span class="soon-tag">Launching soon</span></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="section-title">Let's talk.</h2>
+        <p class="section-intro">Tell us what you're working on, or invite us to speak, moderate, or facilitate. We'll reply within two business days.</p>
+      </div>
+
+      <div class="forms-grid">
+        <form id="request-convening" class="form-card js-form" data-subject="Convening request — strategiclatitudes.com" novalidate>
+          <h3>Request a Convening</h3>
+          <p class="form-sub">For keynotes, panels, roundtables, and facilitated sessions.</p>
+          <input type="hidden" name="Form" value="Request a Convening" />
+          <div class="field-row">
+            <div class="field">
+              <label for="cv-name">Name</label>
+              <input id="cv-name" name="Name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="cv-org">Organization</label>
+              <input id="cv-org" name="Organization" type="text" autocomplete="organization" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="cv-email">Email</label>
+            <input id="cv-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cv-role">Role requested</label>
+              <select id="cv-role" name="Role requested" required>
+                <option value="" selected disabled>Select…</option>
+                <option>Speaker / keynote</option>
+                <option>Moderator</option>
+                <option>Facilitator</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cv-date">Event date <span class="opt">(optional)</span></label>
+              <input id="cv-date" name="Event date" type="text" placeholder="e.g. March 12, 2027" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cv-loc">Location <span class="opt">(optional)</span></label>
+              <input id="cv-loc" name="Location" type="text" placeholder="City, or virtual" />
+            </div>
+            <div class="field">
+              <label for="cv-aud">Audience size <span class="opt">(optional)</span></label>
+              <input id="cv-aud" name="Audience size" type="text" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="cv-msg">About the event</label>
+            <textarea id="cv-msg" name="About the event" placeholder="Topic, audience, format, and what you hope participants leave with." required></textarea>
+          </div>
+          <div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off" /></div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send Request</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <form id="contact-form" class="form-card js-form" data-subject="Contact — strategiclatitudes.com" novalidate>
+          <h3>Contact Us</h3>
+          <p class="form-sub">For advisory engagements, partnerships, and general inquiries.</p>
+          <input type="hidden" name="Form" value="Contact Us" />
+          <div class="field-row">
+            <div class="field">
+              <label for="ct-name">Name</label>
+              <input id="ct-name" name="Name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="ct-org">Organization <span class="opt">(optional)</span></label>
+              <input id="ct-org" name="Organization" type="text" autocomplete="organization" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="ct-email">Email</label>
+            <input id="ct-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="ct-msg">Message</label>
+            <textarea id="ct-msg" name="Message" required></textarea>
+          </div>
+          <div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off" /></div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="locations" aria-label="Locations">
+        <div class="loc">
+          <div class="loc-name">Anchorage</div>
+          <div class="loc-coord">61°13′ N · 149°54′ W</div>
+        </div>
+        <div class="loc">
+          <div class="loc-name">Saint Paul</div>
+          <div class="loc-coord">44°57′ N · 93°06′ W</div>
+        </div>
+        <div class="loc">
+          <div class="loc-name">Washington</div>
+          <div class="loc-coord">38°54′ N · 77°02′ W</div>
         </div>
       </div>
     </div>
@@ -416,9 +712,61 @@
       <div class="footer-meta">
         <a href="mailto:contact@stratlat.com" class="footer-link-accent">contact@stratlat.com</a>
         <a href="/review/" class="footer-link-muted">Client Login</a>
-        <span>© 2026 Strategic Latitudes · Washington, D.C.</span>
+        <span>© 2026 Strategic Latitudes · Anchorage · Saint Paul · Washington</span>
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var ENDPOINT = 'https://formsubmit.co/ajax/contact@stratlat.com';
+      var FALLBACK = 'contact@stratlat.com';
+
+      document.querySelectorAll('.js-form').forEach(function (form) {
+        var btn = form.querySelector('button[type="submit"]');
+        var status = form.querySelector('.form-status');
+        var label = btn.textContent;
+
+        function setStatus(cls, html) { status.className = 'form-status ' + cls; status.innerHTML = html; }
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var data = Object.fromEntries(new FormData(form).entries());
+          if (data._honey) return;
+          data._subject = form.dataset.subject;
+          data._template = 'table';
+          data._captcha = 'false';
+          data._replyto = data.email;
+
+          btn.disabled = true;
+          btn.textContent = 'Sending…';
+          setStatus('', '');
+
+          fetch(ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(data)
+          })
+            .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+            .then(function (res) {
+              if (!res.ok || String(res.j.success) !== 'true') throw new Error(res.j.message || 'failed');
+              form.reset();
+              setStatus('ok', 'Thank you. Your message has been sent, and we’ll be in touch soon.');
+            })
+            .catch(function () {
+              setStatus('err', 'Something went wrong. Please email us directly at <a href="mailto:' + FALLBACK + '">' + FALLBACK + '</a>.');
+            })
+            .finally(function () {
+              btn.disabled = false;
+              btn.textContent = label;
+            });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
