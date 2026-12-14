@@ -85,61 +85,31 @@
   ];
 
   // ============================================================================
-  // THEME PALETTES (DARK COMMAND NAVY & INVERSE LIGHT ATLAS)
+  // CARTOGRAPHIC ATLAS PALETTE (WHITE EDITORIAL + BRAND NAVY + WARM BRASS)
   // ============================================================================
-  const PALETTES = {
-    dark: {
-      haloStart: 'rgba(129, 196, 222, 0.13)',
-      haloEnd: 'rgba(129, 196, 222, 0)',
-      ocean0: '#13314F',
-      ocean1: '#0B1E32',
-      ocean2: '#06111D',
-      graticule: 'rgba(129, 196, 222, 0.10)',
-      landFill: '#183A5C',
-      landStroke: 'rgba(129, 196, 222, 0.36)',
-      focusParallel: 'rgba(129, 196, 222, 0.36)',
-      ghostDot: 'rgba(129, 196, 222, 0.30)',
-      rim: 'rgba(129, 196, 222, 0.34)',
-      arcGlow: 'rgba(200, 150, 82, 0.20)',
-      arcCore: '#D6A45C',
-      pinFocusHalo: 'rgba(129, 196, 222, 0.24)',
-      pinHalo: 'rgba(200, 150, 82, 0.18)',
-      pinFocusFill: '#81C4DE',
-      pinFill: '#D6A45C',
-      pinStroke: '#07131F',
-      labelHalo: 'rgba(7, 19, 31, 0.92)',
-      labelFocus: '#FFFFFF',
-      labelOther: '#E7CFA8'
-    },
-    light: {
-      haloStart: 'rgba(16, 47, 78, 0.08)',
-      haloEnd: 'rgba(16, 47, 78, 0)',
-      ocean0: '#FFFFFF',
-      ocean1: '#F1F6FA',
-      ocean2: '#DFECF4',
-      graticule: 'rgba(16, 47, 78, 0.10)',
-      landFill: '#CADCEB',
-      landStroke: 'rgba(16, 47, 78, 0.34)',
-      focusParallel: 'rgba(29, 95, 122, 0.44)',
-      ghostDot: 'rgba(16, 47, 78, 0.24)',
-      rim: 'rgba(16, 47, 78, 0.28)',
-      arcGlow: 'rgba(168, 114, 46, 0.22)',
-      arcCore: '#B07730',
-      pinFocusHalo: 'rgba(16, 47, 78, 0.16)',
-      pinHalo: 'rgba(176, 119, 48, 0.20)',
-      pinFocusFill: '#102F4E',
-      pinFill: '#B07730',
-      pinStroke: '#FFFFFF',
-      labelHalo: 'rgba(255, 255, 255, 0.95)',
-      labelFocus: '#0B1C2D',
-      labelOther: '#784E1B'
-    }
+  const PALETTE = {
+    haloStart: 'rgba(16, 47, 78, 0.08)',
+    haloEnd: 'rgba(16, 47, 78, 0)',
+    ocean0: '#FFFFFF',
+    ocean1: '#F1F6FA',
+    ocean2: '#DFECF4',
+    graticule: 'rgba(16, 47, 78, 0.10)',
+    landFill: '#CADCEB',
+    landStroke: 'rgba(16, 47, 78, 0.34)',
+    focusParallel: 'rgba(29, 95, 122, 0.44)',
+    ghostDot: 'rgba(16, 47, 78, 0.24)',
+    rim: 'rgba(16, 47, 78, 0.28)',
+    arcGlow: 'rgba(168, 114, 46, 0.22)',
+    arcCore: '#B07730',
+    pinFocusHalo: 'rgba(16, 47, 78, 0.16)',
+    pinHalo: 'rgba(176, 119, 48, 0.20)',
+    pinFocusFill: '#102F4E',
+    pinFill: '#B07730',
+    pinStroke: '#FFFFFF',
+    labelHalo: 'rgba(255, 255, 255, 0.95)',
+    labelFocus: '#0B1C2D',
+    labelOther: '#784E1B'
   };
-
-  function getActivePalette() {
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    return isLight ? PALETTES.light : PALETTES.dark;
-  }
 
   // ============================================================================
   // SPHERICAL MATH & 3D HORIZON-ARC CLIPPING FOR CRISP ORTHOGRAPHIC CONTINENTS
@@ -387,7 +357,7 @@
     }
 
     function draw() {
-      const pal = getActivePalette();
+      const pal = PALETTE;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const W = canvas.width / dpr;
       const H = canvas.height / dpr;
@@ -611,7 +581,6 @@
       });
 
       window.__GLOBE_DEBUG__ = {
-        theme: document.documentElement.getAttribute('data-theme') || 'dark',
         rings: rings.length,
         size: Math.round(W),
         chapter: activeCh.id,
@@ -676,7 +645,6 @@
     canvas.addEventListener('pointercancel', endDrag);
 
     window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('sl-theme-change', draw);
     renderChapterList();
     updateReadout();
     resizeCanvas();
