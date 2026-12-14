@@ -85,6 +85,63 @@
   ];
 
   // ============================================================================
+  // THEME PALETTES (DARK COMMAND NAVY & INVERSE LIGHT ATLAS)
+  // ============================================================================
+  const PALETTES = {
+    dark: {
+      haloStart: 'rgba(129, 196, 222, 0.13)',
+      haloEnd: 'rgba(129, 196, 222, 0)',
+      ocean0: '#13314F',
+      ocean1: '#0B1E32',
+      ocean2: '#06111D',
+      graticule: 'rgba(129, 196, 222, 0.10)',
+      landFill: '#183A5C',
+      landStroke: 'rgba(129, 196, 222, 0.36)',
+      focusParallel: 'rgba(129, 196, 222, 0.36)',
+      ghostDot: 'rgba(129, 196, 222, 0.30)',
+      rim: 'rgba(129, 196, 222, 0.34)',
+      arcGlow: 'rgba(200, 150, 82, 0.20)',
+      arcCore: '#D6A45C',
+      pinFocusHalo: 'rgba(129, 196, 222, 0.24)',
+      pinHalo: 'rgba(200, 150, 82, 0.18)',
+      pinFocusFill: '#81C4DE',
+      pinFill: '#D6A45C',
+      pinStroke: '#07131F',
+      labelHalo: 'rgba(7, 19, 31, 0.92)',
+      labelFocus: '#FFFFFF',
+      labelOther: '#E7CFA8'
+    },
+    light: {
+      haloStart: 'rgba(16, 47, 78, 0.08)',
+      haloEnd: 'rgba(16, 47, 78, 0)',
+      ocean0: '#FFFFFF',
+      ocean1: '#F1F6FA',
+      ocean2: '#DFECF4',
+      graticule: 'rgba(16, 47, 78, 0.10)',
+      landFill: '#CADCEB',
+      landStroke: 'rgba(16, 47, 78, 0.34)',
+      focusParallel: 'rgba(29, 95, 122, 0.44)',
+      ghostDot: 'rgba(16, 47, 78, 0.24)',
+      rim: 'rgba(16, 47, 78, 0.28)',
+      arcGlow: 'rgba(168, 114, 46, 0.22)',
+      arcCore: '#B07730',
+      pinFocusHalo: 'rgba(16, 47, 78, 0.16)',
+      pinHalo: 'rgba(176, 119, 48, 0.20)',
+      pinFocusFill: '#102F4E',
+      pinFill: '#B07730',
+      pinStroke: '#FFFFFF',
+      labelHalo: 'rgba(255, 255, 255, 0.95)',
+      labelFocus: '#0B1C2D',
+      labelOther: '#784E1B'
+    }
+  };
+
+  function getActivePalette() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    return isLight ? PALETTES.light : PALETTES.dark;
+  }
+
+  // ============================================================================
   // SPHERICAL MATH & 3D HORIZON-ARC CLIPPING FOR CRISP ORTHOGRAPHIC CONTINENTS
   // ============================================================================
   const DEG = Math.PI / 180;
@@ -330,6 +387,7 @@
     }
 
     function draw() {
+      const pal = getActivePalette();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const W = canvas.width / dpr;
       const H = canvas.height / dpr;
@@ -342,8 +400,8 @@
 
       // Subtle outer halo behind globe
       const halo = ctx.createRadialGradient(cx, cy, R * 0.88, cx, cy, R * 1.14);
-      halo.addColorStop(0, 'rgba(129, 196, 222, 0.13)');
-      halo.addColorStop(1, 'rgba(129, 196, 222, 0)');
+      halo.addColorStop(0, pal.haloStart);
+      halo.addColorStop(1, pal.haloEnd);
       ctx.fillStyle = halo;
       ctx.beginPath();
       ctx.arc(cx, cy, R * 1.14, 0, Math.PI * 2);
@@ -351,9 +409,9 @@
 
       // Sphere ocean fill
       const ocean = ctx.createRadialGradient(cx - R * 0.28, cy - R * 0.28, R * 0.08, cx, cy, R);
-      ocean.addColorStop(0, '#13314F');
-      ocean.addColorStop(0.55, '#0B1E32');
-      ocean.addColorStop(1, '#06111D');
+      ocean.addColorStop(0, pal.ocean0);
+      ocean.addColorStop(0.55, pal.ocean1);
+      ocean.addColorStop(1, pal.ocean2);
 
       ctx.save();
       ctx.beginPath();
@@ -364,7 +422,7 @@
 
       // 1. Graticule (latitude parallels & longitude meridians)
       ctx.lineWidth = 0.75;
-      ctx.strokeStyle = 'rgba(129, 196, 222, 0.10)';
+      ctx.strokeStyle = pal.graticule;
       for (let lat = -60; lat <= 75; lat += 15) {
         ctx.beginPath();
         let started = false;
@@ -399,8 +457,8 @@
       }
 
       // 2. Continents (Natural Earth 110m clipped cleanly along horizon limb)
-      ctx.fillStyle = '#183A5C';
-      ctx.strokeStyle = 'rgba(129, 196, 222, 0.36)';
+      ctx.fillStyle = pal.landFill;
+      ctx.strokeStyle = pal.landStroke;
       ctx.lineWidth = 0.8;
       for (let i = 0; i < rings.length; i++) {
         const clipped = clipRingToFront(rings[i], curLon, curLat);
@@ -422,7 +480,7 @@
       const focusedPin = activeCh.pins[focusedPinIdx] || activeCh.pins[0];
       if (focusedPin) {
         ctx.save();
-        ctx.strokeStyle = 'rgba(129, 196, 222, 0.36)';
+        ctx.strokeStyle = pal.focusParallel;
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 5]);
         ctx.beginPath();
@@ -452,7 +510,7 @@
           const sy = cy - v[1] * R;
           ctx.beginPath();
           ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(129, 196, 222, 0.30)';
+          ctx.fillStyle = pal.ghostDot;
           ctx.fill();
         });
       });
@@ -462,7 +520,7 @@
       // Outer atmospheric rim
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(129, 196, 222, 0.34)';
+      ctx.strokeStyle = pal.rim;
       ctx.lineWidth = 1.1;
       ctx.stroke();
 
@@ -474,8 +532,8 @@
         const arcPts = slerpLonLat(pA.lon, pA.lat, pB.lon, pB.lat, 64);
 
         [
-          { w: 4.5, col: 'rgba(200, 150, 82, 0.20)' },
-          { w: 1.85, col: '#D6A45C' }
+          { w: 4.5, col: pal.arcGlow },
+          { w: 1.85, col: pal.arcCore }
         ].forEach((style) => {
           ctx.save();
           ctx.strokeStyle = style.col;
@@ -514,15 +572,15 @@
         // Outer ring
         ctx.beginPath();
         ctx.arc(sx, sy, isFocused ? (compact ? 10 : 11.5) : 7.2, 0, Math.PI * 2);
-        ctx.fillStyle = isFocused ? 'rgba(129, 196, 222, 0.24)' : 'rgba(200, 150, 82, 0.18)';
+        ctx.fillStyle = isFocused ? pal.pinFocusHalo : pal.pinHalo;
         ctx.fill();
 
         // Pin dot
         ctx.beginPath();
         ctx.arc(sx, sy, isFocused ? 4.6 : 3.6, 0, Math.PI * 2);
-        ctx.fillStyle = isFocused ? '#81C4DE' : '#D6A45C';
+        ctx.fillStyle = isFocused ? pal.pinFocusFill : pal.pinFill;
         ctx.fill();
-        ctx.strokeStyle = '#07131F';
+        ctx.strokeStyle = pal.pinStroke;
         ctx.lineWidth = 1.6;
         ctx.stroke();
 
@@ -545,14 +603,15 @@
         else lx = Math.min(W - margin - textW, lx);
         const ly = Math.max(14, Math.min(H - 14, sy - (isFocused ? 2 : 0)));
 
-        ctx.lineWidth = 3.6;
-        ctx.strokeStyle = 'rgba(7, 19, 31, 0.92)';
+        ctx.lineWidth = 3.8;
+        ctx.strokeStyle = pal.labelHalo;
         ctx.strokeText(label, lx, ly);
-        ctx.fillStyle = isFocused ? '#FFFFFF' : '#E7CFA8';
+        ctx.fillStyle = isFocused ? pal.labelFocus : pal.labelOther;
         ctx.fillText(label, lx, ly);
       });
 
       window.__GLOBE_DEBUG__ = {
+        theme: document.documentElement.getAttribute('data-theme') || 'dark',
         rings: rings.length,
         size: Math.round(W),
         chapter: activeCh.id,
@@ -617,6 +676,7 @@
     canvas.addEventListener('pointercancel', endDrag);
 
     window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('sl-theme-change', draw);
     renderChapterList();
     updateReadout();
     resizeCanvas();
